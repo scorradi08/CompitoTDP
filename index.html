@@ -1,0 +1,140 @@
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+</head>
+<style>
+.errore {
+    border: 2px solid red;
+    background-color: #ffe6e6;
+}
+</style>
+
+<body>
+
+<form id="invio" action="recuperadati" method="post" name="registr">
+
+<label for="cogno">Cognome:</label><br>
+
+<input type="text" id="cogno" name="cognome" value="" size="40" maxlength="40"><br>
+
+<label for="nom">Nome:</label><br>
+
+<input type="text" id="nom" name="nome" value="" size="30" maxlength="30"><br>
+
+<label for="mat">Matricola:</label><br>
+
+<input type="text" id="mat" name="matricola" value="" size="12" maxlength="12"><br><br>
+
+<label for="reg">Scegli una regione dall'elenco a discesa:</label>
+
+<select id="reg" name="regione">
+
+<option value="nessuna" selected="select"></option>
+
+<option value="valdaosta">Val d’Aosta</option>
+
+<option value="piemonte">Piemonte</option>
+
+<option value="liguria">Liguria</option>
+
+<option value="lombardia">Lombardia</option>
+
+<option value="veneto">Veneto</option>
+
+<option value="trentino">Trentino Alto Adige</option>
+
+<option value="friuli">Friuli Venezia-Giulia</option>
+
+<option value="emilia">Emilia-Romagna</option>
+
+<option value="toscana">Toscana</option>
+
+<option value="marche">Marche</option>
+
+<option value="umbria">Umbria</option>
+
+<option value="lazio">Lazio</option>
+
+<option value="abruzzo">Abruzzo</option>
+
+<option value="molise">Molise</option>
+
+<option value="campania">Campania</option>
+
+<option value="basilicata">Basilicata</option>
+
+<option value="puglia">Puglia</option>
+
+<option value="calabria">Calabria</option>
+
+<option value="sicilia">Sicilia</option>
+
+<option value="sardegna">Sardegna</option>
+
+</select><br><br>
+
+<label for="email">Inserisci la tua email:</label><br>
+
+<input type="text" id="email" name="email" placeholder="inserisci mail" size="30" maxlength="30"><br><br>
+
+<label for="te">Telefono:</label><br>
+
+<input type="text" id="te" name="tel" size="15" maxlength="15"><br><br>
+
+<label for="w3">Richieste particolari:</label>
+
+<textarea id="w3" name="richieste" rows="12" cols="60"></textarea><br><br>
+
+<input type="submit" value="Invia">
+
+<input type="reset" value="Reset">
+
+</form>
+
+<script>
+document.getElementById("invio").addEventListener("submit", controlla);
+
+function controlla(event) {
+
+    document.registr.cognome.classList.remove("errore");
+    document.registr.nome.classList.remove("errore");
+    document.registr.matricola.classList.remove("errore");
+    document.registr.regione.classList.remove("errore");
+    document.registr.email.classList.remove("errore");
+    document.registr.tel.classList.remove("errore");
+
+    if (document.registr.cognome.value.trim() == "") {
+        document.registr.cognome.classList.add("errore");
+        event.preventDefault();
+
+    }  if (document.registr.nome.value.trim() == "") {
+        document.registr.nome.classList.add("errore");
+        event.preventDefault();
+
+    }  if (document.registr.matricola.value.trim() == "") {
+        document.registr.matricola.classList.add("errore");
+        event.preventDefault();
+
+    }  if (isNaN(document.registr.matricola.value.trim())) {
+        document.registr.matricola.classList.add("errore");
+        event.preventDefault();
+
+    }  if (document.registr.regione.value == "nessuna") {
+        document.registr.regione.classList.add("errore");
+        event.preventDefault();
+
+    }  if (document.registr.email.value.trim() == "" &&
+               document.registr.tel.value.trim() == "") {
+        document.registr.email.classList.add("errore");
+        document.registr.tel.classList.add("errore");
+        event.preventDefault();
+    }
+}
+</script>
+
+</body>
+
+</html>
